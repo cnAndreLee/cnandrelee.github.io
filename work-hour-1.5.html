@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>¹¤Ê±¼ÆËã¹¤¾ß</title>
+        <title>å·¥æ—¶è®¡ç®—å·¥å…·</title>
         <style type="text/css">
             * { font-size: 14px; margin: 0; padding: 0; color:#000;}
 			.left{width: 70%; margin-top: 65px;float:left;}
@@ -30,30 +30,30 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
     <body>
         <div class="left">
 			<div class="top">
-				<label>ÔÂ·İ£º</label>
+				<label>æœˆä»½ï¼š</label>
 				<input type="month" id="month" />
-				<label class="ml30 bd">×Ü¹¤Ê±:</label>
+				<label class="ml30 bd">æ€»å·¥æ—¶:</label>
 				<label id="total" class="bd" ></label>
-				<label class="ml30 bd">ÌìÊı:</label>
+				<label class="ml30 bd">å¤©æ•°:</label>
 				<label id="days" class="bd" ></label>
-				<label class="ml30 bd">Æ½¾ù¹¤Ê±:</label>
+				<label class="ml30 bd">å¹³å‡å·¥æ—¶:</label>
 				<label id="average" class="bd" ></label>
-				<label class="ml30 bd">È±¹¤Ê±(8):</label>
+				<label class="ml30 bd">ç¼ºå·¥æ—¶(8):</label>
 				<label id="owes8" class="bd" ></label>
-				<label class="ml30 bd">È±¹¤Ê±(9):</label>
+				<label class="ml30 bd">ç¼ºå·¥æ—¶(9):</label>
 				<label id="owes9" class="bd" ></label>
 			</div>
 			<table>
 				<thead>
 					<tr>
-						<th width="6%">ÈÕÆÚ</th>
-						<th width="17%">¿ªÊ¼Ê±¼ä</th>
-						<th width="17%">½áÊøÊ±¼ä</th>
-						<th width="10%">¹¤Ê±</th>
-						<th width="6%">ÈÕÆÚ</th>
-						<th width="17%">¿ªÊ¼Ê±¼ä</th>
-						<th width="17%">½áÊøÊ±¼ä</th>
-						<th width="10%">¹¤Ê±</th>
+						<th width="6%">æ—¥æœŸ</th>
+						<th width="17%">å¼€å§‹æ—¶é—´</th>
+						<th width="17%">ç»“æŸæ—¶é—´</th>
+						<th width="10%">å·¥æ—¶</th>
+						<th width="6%">æ—¥æœŸ</th>
+						<th width="17%">å¼€å§‹æ—¶é—´</th>
+						<th width="17%">ç»“æŸæ—¶é—´</th>
+						<th width="10%">å·¥æ—¶</th>
 					</tr>
 				</thead>
 				<tbody class="table">
@@ -62,32 +62,32 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
         </div>
 		<div class="right">
 			<div class="tip">
-				<p class="bd">Ê¹ÓÃËµÃ÷£º</p>
-				<p>1¡¢½«´ò¿¨Êı¾İµÄ¡¾´ò¿¨Ê±¼ä¡¿ÁĞ±í¿½±´µ½ÏÂÃæ£»</p>
-				<p>2¡¢µã»÷µ¥Ôª¸ñ¿ÉÒÔÊäÈëÊı¾İ£»</p>
-				<p>3¡¢ÓĞÎÊÌâÇëÁªÏµWX1014100£»</p>
+				<p class="bd">ä½¿ç”¨è¯´æ˜ï¼š</p>
+				<p>1ã€å°†æ‰“å¡æ•°æ®çš„ã€æ‰“å¡æ—¶é—´ã€‘åˆ—è¡¨æ‹·è´åˆ°ä¸‹é¢ï¼›</p>
+				<p>2ã€ç‚¹å‡»å•å…ƒæ ¼å¯ä»¥è¾“å…¥æ•°æ®ï¼›</p>
+				<p>3ã€æœ‰é—®é¢˜è¯·è”ç³»WX1014100ï¼›</p>
 			</div>
-			<textarea class="textarea" rows=6 id="jsonData" placeholder="Çë¿½±´¿¼ÇÚ¡¾´ò¿¨Ê±¼ä¡¿ÁĞ±íÊı¾İ"></textarea>
+			<textarea class="textarea" rows=6 id="jsonData" placeholder="è¯·æ‹·è´è€ƒå‹¤ã€æ‰“å¡æ—¶é—´ã€‘åˆ—è¡¨æ•°æ®"></textarea>
 		</div>
         <script type="text/javascript">
-			// Ä¬ÈÏµ±Ç°Ê±¼ä
+			// é»˜è®¤å½“å‰æ—¶é—´
 			var date = new Date();
-			// »º´æÖĞ»ñÈ¡Êı¾İ
+			// ç¼“å­˜ä¸­è·å–æ•°æ®
 			var data = JSON.parse(localStorage.getItem(date.getMonth()))||[];
 			var month = date.getMonth() + 1;
 			if (month < 10) month = `0${month}`;
-			// ÔÂ·İÑ¡ÔñÖĞ¸³Öµ
+			// æœˆä»½é€‰æ‹©ä¸­èµ‹å€¼
 			$("#month").val(`${date.getFullYear()}-${month}`);
-			// ¸Ä±äÔÂ·İÊ±ÖØĞÂäÖÈ¾Êı¾İ
+			// æ”¹å˜æœˆä»½æ—¶é‡æ–°æ¸²æŸ“æ•°æ®
 			$("#month").change(function(){
 				date = new Date($("#month").val());
 				data = JSON.parse(localStorage.getItem(date.getMonth()))||[];
 				init();
 			})
 			$("#jsonData").change(function(e){
-				let arr = $(this).val().split(/[(\r\n)\r\n]+/); // ¸ù¾İ»»ĞĞ»òÕß»Ø³µ½øĞĞÊ¶±ğ
+				let arr = $(this).val().split(/[(\r\n)\r\n]+/); // æ ¹æ®æ¢è¡Œæˆ–è€…å›è½¦è¿›è¡Œè¯†åˆ«
 				let dateArr = [];
-				arr.forEach((item) => { // É¾³ı·ÇÈÕÆÚÏî
+				arr.forEach((item) => { // åˆ é™¤éæ—¥æœŸé¡¹
 					if(/^\d{4}-\d{2}-\d{2}$/.test(item.substr(0,10))){
 						dateArr.push(item);
 					}
@@ -116,7 +116,7 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 				$("#jsonData").val(dateArr.join("\n"));
 			})
 			init();
-			// ³õÊ¼»¯ÁĞ±í
+			// åˆå§‹åŒ–åˆ—è¡¨
 			function init() {
 				$("#average").html("");
 				$("#owes8").html("");
@@ -136,14 +136,14 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 				countAverageHour();
 			}
 			
-			// Éú³É±êÇ©
+			// ç”Ÿæˆæ ‡ç­¾
 			function makeHtml(i,tr) {
 				let dayData = data.length > 0 ? data[i]||{} : {};
 				let start = dayData.start||'';
 				let end = dayData.end||'';
-				// ÈÕÆÚ
+				// æ—¥æœŸ
 				let dateTd = $("<td>"+(i+1)+"</td>");
-				// ¿ªÊ¼Ê±¼ä
+				// å¼€å§‹æ—¶é—´
 				let startTd = $("<td></td>");
 				let startInput = $("<input type='text'/>");
 				startInput.val(dayData.start||"");
@@ -160,7 +160,7 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 					setLocalStory();
 					init();
 				})
-				// ½áÊøÊ±¼ä
+				// ç»“æŸæ—¶é—´
 				let endTd = $("<td></td>");
 				let endInput = $("<input type='text'/>");
 				endInput.val(dayData.end||"");
@@ -177,7 +177,7 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 					setLocalStory();
 					init();
 				})
-				// ¹¤Ê±
+				// å·¥æ—¶
 				let hourTd = $("<td></td>");
 				let hourInput = $("<input type='text'/>");
 				hourInput.val(dayData.hour||"");
@@ -195,12 +195,12 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 				tr.append(dateTd, startTd, endTd, hourTd);
 			}
 			
-			// »º´æÊı¾İ
+			// ç¼“å­˜æ•°æ®
 			function setLocalStory() {
 				localStorage.setItem(date.getMonth(),JSON.stringify(data));
 			}
 			
-			// ¼ÆËãµ±ÈÕ¹¤Ê±
+			// è®¡ç®—å½“æ—¥å·¥æ—¶
 			function countDayHour(startVal,endVal) {
 				if (startVal && endVal) {
 					let hour = 0;
@@ -231,7 +231,7 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 				}
 			}
 			
-			// ¼ÆËãÆ½¾ù¹¤Ê±
+			// è®¡ç®—å¹³å‡å·¥æ—¶
 			function countAverageHour() {
 				let arr = [];
 				for (let i = 0;i < data.length; i++) {
@@ -254,7 +254,7 @@ null==d?void 0:d))},attrHooks:{type:{set:function(a,b){if(!o.radioValue&&"radio"
 				}
 			}
 			
-			// »ñÈ¡µ±ÔÂÌìÊı
+			// è·å–å½“æœˆå¤©æ•°
 			function mGetDate(){
 				let d = new Date(date.getFullYear(), date.getMonth()+1, 0);
 				return d.getDate();
